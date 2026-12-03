@@ -269,6 +269,7 @@ body {
             padding-bottom: 15px;
         }
         
+        .titulo-seccion h1,
         .titulo-seccion h2 {
             font-size: 2.5rem;
             color: #0a3d62;
@@ -388,6 +389,7 @@ body {
                 grid-template-columns: 1fr;
             }
             
+            .titulo-seccion h1,
             .titulo-seccion h2 {
                 font-size: 2rem;
             }
@@ -516,6 +518,7 @@ body {
 }
 
 /* Estilos para el título y la descripción */
+.container_transparencia h1,
 h2 {
     font-family: 'Arial', sans-serif;
     color: #0a3d62;
@@ -1275,4 +1278,16 @@ a {
   .alert i {
     margin-bottom: 10px;
   }
+}
+/* Texto solo para Google y lectores de pantalla (no se ve en pantalla) */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }

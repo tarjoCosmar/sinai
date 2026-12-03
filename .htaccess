@@ -1,0 +1,24 @@
+# ===== GAD Parroquial Sinaí =====
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# 1) Una sola dirección: https://sinai.gob.ec (sin www y con https)
+#    Se excluye /.well-known/ para no afectar la renovación del certificado SSL.
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://sinai.gob.ec%{REQUEST_URI} [L,R=301]
+
+# 2) /index.html -> /  (evita que Google vea dos páginas de inicio)
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+RewriteRule ^index\.html$ / [L,R=301]
+</IfModule>
+
+# Cabeceras básicas de seguridad
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>

@@ -1,22 +1,33 @@
-name: Deploy to cPanel via FTP
+name: Publicar sitio por FTP
+
 on:
   push:
     branches:
-      - main
+      - master
+  workflow_dispatch: # permite publicar a mano desde la pestaña "Actions" de GitHub
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
-      - name: Deploy to cPanel via FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.3
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Subir al servidor por FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: ftp.sinai.gob.ec # O usa la IP del servidor
-          username: ftpuser@sinai.gob.ec # Reemplaza con tu usuario FTP
-          password: ${{ secrets.FTP_PASSWORD }} # Contraseña almacenada en GitHub Secrets
-          local-dir: ./ # O "dist/" si usas un framework
-          server-dir: /home/mksiste1/public_html/sinai.gob.ec/
+          server: ftp.sinai.gob.ec
+          username: ftpuser@sinai.gob.ec
+          password: ${{ secrets.FTP_PASSWORD }} # Configurado en GitHub > Settings > Secrets > Actions
+          protocol: ftps
+          local-dir: ./
+          # La cuenta FTP ya entra directamente a public_html/sinai.gob.ec
+          server-dir: ./
+          # Solo sube los archivos que cambiaron desde la última publicación
           exclude: |
-            .git*
-            .cpanel.yml
+            **/.git*
+            **/.git*/**
+            .github/**
+            .htaccess
+            **/*.psd
+            rar_bueno_tiene_las_2 cosas/**
