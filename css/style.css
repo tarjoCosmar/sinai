@@ -582,6 +582,29 @@ button img {
     vertical-align: middle;
 }
 
+/* Botones "ver" y "descargar" de Transparencia */
+.doc-acciones {
+    white-space: nowrap; /* los dos íconos siempre juntos */
+}
+
+.doc-btn {
+    display: inline-block;
+    margin-left: 10px;
+    line-height: 0;
+    vertical-align: middle;
+    border-radius: 4px;
+    transition: transform 0.2s ease;
+}
+
+.doc-btn:hover {
+    transform: scale(1.12);
+}
+
+.doc-btn:focus-visible {
+    outline: 2px solid #0a3d62;
+    outline-offset: 2px;
+}
+
 /* Estilos para los enlaces */
 a {
     text-decoration: none;
@@ -603,7 +626,8 @@ a {
     }
 
     /* Ajustar el tamaño de los botones en móviles */
-    button img {
+    button img,
+    .doc-btn img {
         width: 20px;
         height: 20px;
     }
