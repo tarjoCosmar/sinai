@@ -18,7 +18,8 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Inicializar Swiper sin botones de navegación
+    // Inicializar Swiper solo si la página tiene carrusel y la librería está cargada
+    if (typeof Swiper === 'undefined' || !document.querySelector('.swiper')) return;
     const swiper = new Swiper('.swiper', {
         loop: true,
         slidesPerView: 1,
@@ -38,7 +39,8 @@ document.addEventListener('DOMContentLoaded', () => {
    
 });
 
-document.getElementById('contact-form').addEventListener('submit', async function(e) {
+// El formulario solo existe en contacto.html
+document.getElementById('contact-form')?.addEventListener('submit', async function(e) {
   e.preventDefault();
   
   // Elementos del DOM

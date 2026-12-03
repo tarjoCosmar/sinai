@@ -83,7 +83,7 @@ body {
 
 /* Header con imagen de portada */
 .header {
-    background-image: url('../img/portadas/portada-escritorio.webp');
+    background-image: url('../img/portadas/portada-escritorio.jpg');
     background-size: cover; /* Cubre todo el espacio */
     background-position: right center; /* Enfoca el centro de la imagen */
     background-repeat: no-repeat;
@@ -95,7 +95,7 @@ body {
 /* Ajustes para tablet */
 @media (max-width: 1024px) {
     .header {
-        background-image: url('../img/portadas/portada-tablet.webp');
+        background-image: url('../img/portadas/portada-tablet.jpg');
         height: 400px;
     }
 }
@@ -103,7 +103,7 @@ body {
 /* Ajustes para móvil */
 @media (max-width: 768px) {
     .header {
-        background-image: url('../img/portadas/portada-movil.webp');
+        background-image: url('../img/portadas/portada-movil.jpg');
         height: 350px;
     }
 }
@@ -112,7 +112,7 @@ body {
     (-webkit-min-device-pixel-ratio: 2), 
     (min-resolution: 192dpi) {
     .header {
-        background-image: url('../img/portadas/portada-retina.webp');
+        background-image: url('../img/portadas/portada-retina.jpg');
     }
 }
 
@@ -881,7 +881,7 @@ a {
         margin: 0 auto 50px;
         gap: 30px;
     }
-    
+
     .member {
         max-width: 380px;
         margin: 0 auto;
