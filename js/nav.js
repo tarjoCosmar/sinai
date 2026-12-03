@@ -1,4 +1,13 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // Si el enlace apunta a una sección desplegable (ej. transparencia.html#rendicion-2025), abrirla
+    if (location.hash) {
+        const destino = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (destino && destino.tagName === 'DETAILS') {
+            destino.open = true;
+            destino.scrollIntoView();
+        }
+    }
+
     const hamburger = document.querySelector('.hamburger');
     const navLinks = document.querySelector('.nav-links');
 

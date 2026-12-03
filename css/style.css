@@ -1328,3 +1328,97 @@ a {
     white-space: nowrap;
     border: 0;
 }
+
+/* ===== Noticias: rendición de cuentas fija ===== */
+.noticia-fija {
+    position: relative;
+    background: white;
+    border-radius: 10px;
+    border-top: 5px solid #f6b93b;
+    box-shadow: 0 8px 25px rgba(10, 61, 98, 0.15);
+    overflow: hidden;
+    margin-bottom: 60px;
+}
+
+.noticia-fija-etiqueta {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 2;
+    background: #0a3d62;
+    color: #fff;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.noticia-fija .btn {
+    align-self: flex-start;
+    margin-top: 5px;
+}
+
+/* ===== Últimas publicaciones de Facebook ===== */
+.facebook-seccion {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.facebook-seccion h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.facebook-intro {
+    color: #555;
+    margin-bottom: 25px;
+}
+
+.fb-feed {
+    width: 100%;
+    max-width: 500px;
+    min-height: 200px;
+    margin: 0 auto;
+    background: #f5f7fa;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.fb-feed iframe {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+}
+
+.facebook-enlace {
+    margin-top: 15px;
+    font-weight: 600;
+}
+
+.facebook-enlace a {
+    color: #0a3d62;
+}
+
+.facebook-enlace a:hover {
+    color: #f6b93b;
+}
+
+/* ===== Archivo de noticias ===== */
+.archivo-titulo {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 30px;
+}
+
+@media (max-width: 768px) {
+    .noticia-fija-etiqueta {
+        top: 10px;
+        right: 10px;
+    }
+
+    .facebook-seccion h2,
+    .archivo-titulo {
+        font-size: 1.6rem;
+    }
+}
