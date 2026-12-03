@@ -12,6 +12,17 @@ jobs:
     steps:
       - name: Descargar código
         uses: actions/checkout@v4
+        with:
+          lfs: true # los PDF se guardan con Git LFS: sin esto se suben "fichas" de 131 bytes en vez de los PDF
+
+      - name: Verificar que los PDF son reales
+        run: |
+          malos=$(find documentos -name '*.pdf' -size -1k | wc -l)
+          if [ "$malos" -gt 0 ]; then
+            echo "::error::Hay $malos PDF que no se descargaron de Git LFS. Se cancela la publicación."
+            find documentos -name '*.pdf' -size -1k
+            exit 1
+          fi
 
       - name: Subir al servidor por FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
